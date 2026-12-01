@@ -411,6 +411,13 @@
   .agenda-body .venue{ font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:var(--emerald-deep); display:block; margin-bottom:.35rem; }
   .agenda-body p.addr{ font-size:.9rem; color:var(--stone); line-height:1.6; overflow-wrap:break-word; }
   .agenda-body p.note{ font-size:.83rem; color:var(--stone); margin-top:1.1rem; padding-top:1.1rem; border-top:1px solid var(--line); line-height:1.6; max-width:460px; }
+  /* traje em destaque dentro do cartão da cerimônia */
+  .traje{ margin-top:1.4rem; padding:1.25rem 1.35rem 1.3rem; border-radius:6px; background:linear-gradient(135deg, rgba(47,117,102,.09), rgba(111,179,158,.05)); border:1px solid rgba(47,117,102,.28); border-left:3px solid var(--emerald); max-width:480px; }
+  .traje-rotulo{ display:inline-flex; align-items:center; gap:.5rem; font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--emerald-deep); }
+  .traje-rotulo svg{ width:17px; height:17px; }
+  .agenda-body p.traje-tipo{ font-family:var(--display); font-style:italic; font-weight:500; font-size:clamp(1.25rem,3.4vw,1.5rem); line-height:1.2; color:var(--ink); margin-top:.55rem; }
+  .agenda-body p.traje-aviso{ font-size:.86rem; line-height:1.6; color:var(--charcoal); margin-top:.8rem; padding-top:.8rem; border-top:1px solid rgba(47,117,102,.2); }
+  .traje-aviso strong{ font-weight:700; color:var(--emerald-deep); }
   @media(max-width:560px){
   .agenda-row{ grid-template-columns:1fr; gap:.4rem; padding:1.6rem 1.4rem; }
   .agenda-time{ font-size:1.05rem; }
@@ -840,7 +847,11 @@
         <div class="agenda-body">
           <h3>Cerimônia</h3>
           <p class="addr"><span class="venue">Espaço Pontal</span>R. Wilfred Penha Borges, 347 — Recreio dos Bandeirantes, Rio de Janeiro</p>
-          <p class="note">Traje: esporte fino ou passeio completo.<br>Pedimos gentilmente às convidadas que evitem o branco, reservado à noiva.</p>
+          <div class="traje" role="note" aria-label="Traje">
+            <span class="traje-rotulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2a1.9 1.9 0 1 1 1.9-1.9M12 6.2v1.6L3 15.6c-.8.7-.3 2 .8 2h16.4c1.1 0 1.6-1.3.8-2L12 7.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Traje</span>
+            <p class="traje-tipo">Esporte fino ou passeio completo</p>
+            <p class="traje-aviso">Pedimos gentilmente às convidadas que <strong>evitem o branco</strong>, reservado à noiva.</p>
+          </div>
         </div>
       </div>
       <div class="agenda-row reveal">
