@@ -41,17 +41,20 @@ module.exports = async (req, res) => {
     return u.erro(res, 400, 'dados_invalidos', `Escolha até ${MAX_ACOMPANHANTES} acompanhantes da lista.`, { campo: 'acompanhantes' });
   }
 
-  let l;
+  /*
+   * A lista aqui é só uma conferência antecipada: a planilha confere tudo de novo antes de gravar.
+   * Quando o Google está lento, esperar a lista e depois gravar estourava o tempo e o convidado via erro.
+   * Então a lista tem pouco tempo; se não vier, a confirmação vai direto para a planilha.
+   */
+  let porId = null;
   try {
-    l = await presenca.lista();
+    porId = new Map((await presenca.lista(8000)).map((p) => [p.id, p]));
   } catch (e) {
-    console.error(JSON.stringify({ evt: 'presenca_erro', etapa: 'lista', motivo: e.codigo || e.message }));
-    return u.erro(res, 502, 'instavel', 'Não conseguimos falar com a lista de convidados agora. Tente de novo em instantes.');
+    console.error(JSON.stringify({ evt: 'presenca_aviso', etapa: 'lista', motivo: e.codigo || e.message, seguiu: true }));
   }
-  const porId = new Map(l.map((p) => [p.id, p]));
-  const principal = porId.get(convidado);
-  if (!principal) return u.erro(res, 400, 'nao_convidado', 'Não encontramos esse nome na lista. Busque e escolha seu nome de novo.', { campo: 'nome' });
-  if (acompanhantes.some((id) => !porId.has(id))) {
+  const principal = porId ? porId.get(convidado) : null;
+  if (porId && !principal) return u.erro(res, 400, 'nao_convidado', 'Não encontramos esse nome na lista. Busque e escolha seu nome de novo.', { campo: 'nome' });
+  if (porId && acompanhantes.some((id) => !porId.has(id))) {
     return u.erro(res, 400, 'nao_convidado', 'Algum acompanhante não está mais na lista. Remova e escolha de novo.', { campo: 'acompanhantes' });
   }
 
@@ -78,10 +81,11 @@ module.exports = async (req, res) => {
   }
 
   console.log(JSON.stringify({ evt: 'presenca', vai, acompanhantes: acompanhantes.length }));
+  // Sem a lista (Google lento), a página completa os nomes com o que o convidado escolheu.
   return u.enviar(res, 200, {
     ok: true,
     vai,
-    nome: principal.nome,
-    acompanhantes: acompanhantes.map((id) => porId.get(id).nome),
+    nome: principal ? principal.nome : '',
+    acompanhantes: porId ? acompanhantes.map((id) => porId.get(id).nome) : [],
   });
 };

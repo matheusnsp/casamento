@@ -1680,14 +1680,18 @@
         if (!d) { mostrarErro('Sem conexão com o servidor. Confira sua internet e tente de novo.'); return; }
         if (!d.ok && d.erro === 'prazo_encerrado') { fecharConfirmacoes(); return; }
         if (!d.ok) { mostrarErro(d.mensagem || 'Não foi possível enviar. Tente de novo.'); return; }
-        ultimoConfirmado = { id: corpo.convidado, nome: d.nome || (escolhido && escolhido.nome) || '' };
+        var nomeConfirmado = d.nome || (escolhido && escolhido.nome) || '';
+        // o servidor manda os nomes quando conseguiu ler a lista; se não, valem os que a pessoa escolheu
+        var nomesAcomp = d.acompanhantes && d.acompanhantes.length ? d.acompanhantes
+          : (corpo.vai === 'sim' ? acompanhantes.map(function(a){ return a.nome; }).filter(Boolean) : []);
+        ultimoConfirmado = { id: corpo.convidado, nome: nomeConfirmado };
         var primeiro = function(n){ return String(n).split(' ')[0]; };
         if (d.vai === 'sim') {
-          thanksTitle.textContent = 'Obrigado, ' + primeiro(d.nome) + '!';
+          thanksTitle.textContent = 'Obrigado, ' + primeiro(nomeConfirmado) + '!';
           thanksText.textContent = 'Sua presença foi confirmada com alegria. Mal podemos esperar para celebrar esse dia com você' +
-            (d.acompanhantes && d.acompanhantes.length ? ', ' + juntar(d.acompanhantes.map(primeiro)) : '') + '.';
+            (nomesAcomp.length ? ', ' + juntar(nomesAcomp.map(primeiro)) : '') + '.';
         } else {
-          thanksTitle.textContent = 'Sentiremos sua falta, ' + primeiro(d.nome);
+          thanksTitle.textContent = 'Sentiremos sua falta, ' + primeiro(nomeConfirmado);
           thanksText.textContent = 'Obrigado por nos avisar. Você estará em nossos pensamentos nesse dia especial.';
         }
         form.classList.add('submitting');

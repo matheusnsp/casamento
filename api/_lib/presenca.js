@@ -70,13 +70,13 @@ async function chamar(opcoes) {
 }
 
 /* Lista completa (só no servidor), com cache de 5 min. Se o Google falhar, usa a última lista boa. */
-async function lista() {
+async function lista(timeoutMs) {
   if (cache.lista && Date.now() - cache.em < VALIDADE_CACHE) return cache.lista;
   try {
     const u = new URL(url());
     u.searchParams.set('acao', 'lista');
     u.searchParams.set('chave', chave());
-    const d = await chamar({ url: u });
+    const d = await chamar({ url: u, timeoutMs });
     if (!d.ok || !Array.isArray(d.convidados)) throw new ErroPlanilha(d.erro || 'resposta_invalida');
     const l = d.convidados
       .filter((x) => x && x.id && x.nome)
