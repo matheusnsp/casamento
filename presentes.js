@@ -16,9 +16,9 @@
 })({
   "valorLivre": {
     "ativo": true,
-    "minimo": 100,
+    "minimo": 250,
     "maximo": 10000,
-    "sugestoes": [100, 200, 300, 500]
+    "sugestoes": [250, 300, 500, 1000]
   },
   "cartao": {
     "ativo": true,
