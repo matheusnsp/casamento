@@ -952,13 +952,13 @@
   <div class="rsvp-head reveal">
     <span class="eyebrow on-dark">Confirme sua presença</span>
     <h2>Contamos com você</h2>
-    <p id="rsvpIntro">Por favor, confirme até o dia 20 de dezembro de 2026 para nos ajudar com a organização do jantar. Para deixar um recado para os noivos, use o <a class="link-claro" href="#recadoCard">mural de recados</a>.</p>
+    <p id="rsvpIntro">Por favor, confirme até o dia 23 de dezembro de 2026 para nos ajudar com a organização do jantar. Para deixar um recado para os noivos, use o <a class="link-claro" href="#recadoCard">mural de recados</a>.</p>
   </div>
   <div class="rsvp-card reveal" id="rsvpCard">
     <div class="rsvp-encerrado" id="rsvpEncerrado" hidden>
       <span class="eyebrow">Confirmações encerradas</span>
       <h3>Obrigado a todos que responderam!</h3>
-      <p>O prazo para confirmar presença terminou em 20 de dezembro. Se precisar mudar sua resposta, fale diretamente com os noivos.</p>
+      <p>O prazo para confirmar presença terminou em 23 de dezembro. Se precisar mudar sua resposta, fale diretamente com os noivos.</p>
       <a class="link-mini" href="#recadoCard">Deixar um recado no mural</a>
     </div>
     <form id="rsvpForm" novalidate>
@@ -1499,16 +1499,16 @@
 
   function mostrarErro(texto){ $('rsvpErro').textContent = texto || ''; $('rsvpErro').hidden = !texto; }
 
-  // Último momento para confirmar presença: 20/12/2026, 23h59 no horário de Brasília.
+  // Último momento para confirmar presença: 23/12/2026, 23h59 no horário de Brasília.
   // Para mudar, troque aqui e em api/_lib/presenca.js (o servidor também confere e recusa depois do prazo).
-  var PRAZO_CONFIRMACAO = Date.parse('2026-12-20T23:59:59-03:00');
+  var PRAZO_CONFIRMACAO = Date.parse('2026-12-23T23:59:59-03:00');
   var ultimoConfirmado = null; // { id, nome } de quem acabou de confirmar, para abrir o recado já com o nome
   function fecharConfirmacoes(){
     form.hidden = true;
     thanksPanel.classList.remove('show');
     $('rsvpEncerrado').hidden = false;
     $('rsvpCard').classList.add('encerrado');
-    $('rsvpIntro').textContent = 'As confirmações foram encerradas em 20 de dezembro de 2026. Obrigado a todos que responderam!';
+    $('rsvpIntro').textContent = 'As confirmações foram encerradas em 23 de dezembro de 2026. Obrigado a todos que responderam!';
   }
   if (Date.now() > PRAZO_CONFIRMACAO) fecharConfirmacoes();
 

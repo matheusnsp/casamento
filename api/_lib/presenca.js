@@ -11,11 +11,11 @@ const VALIDADE_CACHE = 5 * 60 * 1000;
 const MAX_RECADO = 500; // caracteres por recado (o Apps Script corta no mesmo tamanho)
 
 /*
- * Último momento para confirmar presença: 20/12/2026, 23h59 no horário de Brasília.
- * Para mudar, troque aqui, em PRAZO_CONFIRMACAO no index.html e nos textos "20 de dezembro" (veja o LEIA-ME).
+ * Último momento para confirmar presença: 23/12/2026, 23h59 no horário de Brasília.
+ * Para mudar, troque aqui, em PRAZO_CONFIRMACAO no index.html e nos textos "23 de dezembro" (veja o LEIA-ME).
  * PRESENCA_PRAZO existe só para testes, e só vale com data, hora e fuso (ex.: 2026-12-27T23:59:59-03:00).
  */
-const PRAZO_PADRAO = '2026-12-20T23:59:59-03:00';
+const PRAZO_PADRAO = '2026-12-23T23:59:59-03:00';
 const PRAZO_FORMATO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
 let prazoAvisado = '';
 const prazo = () => {

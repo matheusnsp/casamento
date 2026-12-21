@@ -83,9 +83,9 @@ Nos logs da Vercel, procure por `pagamento_criado`, `pagamento_erro`, `webhook` 
 
 ## 8. Prazo para confirmar presença
 
-- As confirmações fecham às **23h59 de 20/12/2026** (horário de Brasília). Depois disso a página troca o formulário por um aviso de encerramento, e o servidor recusa qualquer confirmação (`403 prazo_encerrado`), mesmo de quem estiver com a página aberta.
+- As confirmações fecham às **23h59 de 23/12/2026** (horário de Brasília). Depois disso a página troca o formulário por um aviso de encerramento, e o servidor recusa qualquer confirmação (`403 prazo_encerrado`), mesmo de quem estiver com a página aberta.
 - Para mudar o prazo, troque a data no código e publique de novo (commit e push). São estes lugares:
-  1. `index.html`: `PRAZO_CONFIRMACAO` (o que a página usa para fechar o formulário) e os três textos com "20 de dezembro" (o aviso acima do formulário, o painel de encerrado e o texto que aparece quando fecha).
+  1. `index.html`: `PRAZO_CONFIRMACAO` (o que a página usa para fechar o formulário) e os três textos com "23 de dezembro" (o aviso acima do formulário, o painel de encerrado e o texto que aparece quando fecha).
   2. `api/_lib/presenca.js`: `PRAZO_PADRAO` (o que o servidor aceita).
-  3. `api/presenca.js`: a mensagem de erro com "20 de dezembro".
+  3. `api/presenca.js`: a mensagem de erro com "23 de dezembro".
 - Mudar só um dos lados não funciona: se só o servidor mudar, a página continua fechando no dia 20. A variável `PRESENCA_PRAZO` que aparece no código serve só para testes.
